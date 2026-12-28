@@ -21,7 +21,7 @@ sn.histplot(df["Mental_Health_Score"],kde=True)
 
 #checking correlation between all the columns
 sn.heatmap(df.corr(numeric_only=True),annot=True)
-
+plt.show()
 #stress level vs mental health score 
 print(df["Stress_Level"].unique())
 #from box plot we can know about outliers in the column
@@ -88,6 +88,8 @@ def group_country(countries):
 df['g_countries']=df['Country'].apply(group_country)    #apply(function ) its a direct method to apply the fucntion direclty on any data 
 print(df['g_countries'].value_counts())
 
+#cleaned data set
+df.to_csv("cleaned_mental_health_dataset.csv", index=False)
 
 # to prevent the data leakage problem we will first do the train test split so the data of test should not leak to training 
 #before train test split we will apply the log transformation in skewed coloumn and in other numerical column normak standard scalar and then we will perform ordinal encoding and one hot encoding in rest of the catagorical columns 
