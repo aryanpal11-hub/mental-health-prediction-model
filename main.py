@@ -7,7 +7,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
-model = joblib.load('/Users/aryanpal/Desktop/python/mentalhealth/Mental_health_model.pkl')
+BASE_DIR=Path(__file__).resolve().parent
+model = joblib.load(BASE_DIR / "Mental_health_model.pkl")
 top_countries = ['Other','India','USA','Canada','Australia','UK','Germany','Mexico','Turkey','France']
 
 app = FastAPI()
